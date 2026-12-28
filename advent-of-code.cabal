@@ -14,7 +14,7 @@ common aoc-day
         base ^>=4.21.0.0,
         advent-of-code:utils,
         megaparsec ^>=9.7.0,
-        containers ^>=0.7,
+        containers ^>=0.8,
         extra ^>=1.8.1,
     default-language: GHC2024
 
@@ -49,4 +49,9 @@ executable day-4
 executable day-5
     import:           aoc-day
     hs-source-dirs:   day-5
+    main-is:          Main.hs
+
+executable day-6
+    import:           aoc-day
+    hs-source-dirs:   day-6
     main-is:          Main.hs

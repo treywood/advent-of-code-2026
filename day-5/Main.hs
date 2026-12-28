@@ -61,7 +61,7 @@ main =
                 next = [y | x <- frontier, b <- buttons, let y = apply x b, y <= 9999]
                 unseen = fromList next `difference` visited
              in
-                go (union visited unseen) (toList unseen)
+                go (visited `union` unseen) (toList unseen)
 
     apply x (Num y) = (x * 10) + y
     apply x (Mul y) = x * y
