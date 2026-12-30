@@ -5,7 +5,7 @@ module Utils where
 import Data.Void
 import System.Environment
 import System.IO
-import Text.Megaparsec (Parsec, ParsecT, eof, errorBundlePretty, optional, runParser, some, someTill)
+import Text.Megaparsec (Parsec, ParsecT, eof, errorBundlePretty, oneOf, optional, runParser, some, someTill)
 import Text.Megaparsec.Char (char, digitChar, printChar)
 
 type Parser = Parsec Void String
@@ -18,10 +18,11 @@ data Config a = Config
 
 integer :: ParsecT Void String m Int
 integer = do
-    sign <- optional (char '-')
+    sign <- optional (oneOf ['-', '+'])
     num <- read <$> some digitChar
     return $ case sign of
         Just '-' -> negate num
+        Just '+' -> num
         Nothing -> num
 
 notImplemented :: a -> IO ()

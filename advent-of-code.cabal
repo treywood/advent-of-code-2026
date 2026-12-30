@@ -9,7 +9,7 @@ category:           Exercise
 build-type:         Simple
 
 common aoc-day
-    ghc-options: -Wall
+    ghc-options: -Wall -Wno-unused-do-bind
     build-depends:
         base ^>=4.21.0.0,
         advent-of-code:utils,
@@ -54,4 +54,9 @@ executable day-5
 executable day-6
     import:           aoc-day
     hs-source-dirs:   day-6
+    main-is:          Main.hs
+
+executable day-7
+    import:           aoc-day
+    hs-source-dirs:   day-7
     main-is:          Main.hs
