@@ -16,6 +16,7 @@ common aoc-day
         megaparsec ^>=9.7.0,
         containers ^>=0.8,
         extra ^>=1.8.1,
+        text ^>=2.1.5,
     default-language: GHC2024
 
 library utils
@@ -59,4 +60,9 @@ executable day-6
 executable day-7
     import:           aoc-day
     hs-source-dirs:   day-7
+    main-is:          Main.hs
+
+executable day-8
+    import:           aoc-day
+    hs-source-dirs:   day-8
     main-is:          Main.hs
